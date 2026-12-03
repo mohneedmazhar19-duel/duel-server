@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أسطورة الصحراء</title>
+<meta name="theme-color" content="#120c05">
+<style>
+:root{
+  color-scheme:dark;
+  --gold:#e8c46a; --gold-lt:#ffe9a8; --gold-dk:#8a6a2a; --ink:#f6e7bd;
+  --fire:#ff7a3c; --water:#3fa9ff; --earth:#d9a94e;
+  --stone1:#2b2012; --stone2:#120d08;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;
+  background:radial-gradient(ellipse 120% 80% at 50% -10%,#4a3414 0%,#1d1409 52%,#0b0703 100%) #0b0703;
+  background-attachment:fixed;
+  min-height:100vh;min-height:100dvh;
+  overscroll-behavior:none;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(232,196,106,.10),transparent 55%),
+    radial-gradient(circle at 50% 100%,rgba(0,0,0,.6),transparent 60%);
+}
+.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:16px 14px calc(28px + env(safe-area-inset-bottom))}
+
+/* ---------- عنوان ---------- */
+.title{text-align:center;font-size:33px;font-weight:900;margin:14px 0 6px;letter-spacing:.5px;
+  background:linear-gradient(#fff6d0,#e2b64a 58%,#8a6a2a);-webkit-background-clip:text;background-clip:text;
+  color:transparent;filter:drop-shadow(0 3px 0 #000) drop-shadow(0 0 16px rgba(232,196,106,.35))}
+.title small{display:block;font-size:11px;letter-spacing:6px;margin-top:6px;-webkit-text-fill-color:var(--gold);font-weight:700}
+.rule{height:2px;margin:14px auto 18px;max-width:230px;
+  background:linear-gradient(90deg,transparent,#8a6a2a,#e8c46a,#8a6a2a,transparent)}
+
+/* ---------- أزرار ---------- */
+.btn{display:flex;align-items:center;justify-content:space-between;width:100%;margin:0 0 12px;padding:17px 24px;
+  border:0;cursor:pointer;color:var(--ink);font:800 19px inherit;font-family:inherit;text-shadow:0 2px 3px #000;
+  background:linear-gradient(#2b2012,#100b06);
+  clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%);
+  position:relative;outline:1.5px solid var(--gold-dk);
+  transition:transform .12s ease,filter .12s ease}
+.btn::before{content:"";position:absolute;inset:3px;clip-path:inherit;border:1px solid rgba(232,196,106,.35);pointer-events:none}
+.btn:active{filter:brightness(1.25);transform:scale(.985)}
+.btn.main{font-size:24px;padding:24px;color:#ffe9a8;
+  background:linear-gradient(#4a3617,#241708 60%,#120c05);outline-color:var(--gold)}
+.btn.main::after{content:"";position:absolute;inset:0;clip-path:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,233,168,.18),transparent 45%)}
+.btn.back{font-size:15px;padding:11px 20px;width:auto;margin-bottom:16px}
+.ic{font-size:26px;filter:drop-shadow(0 0 8px rgba(232,196,106,.5))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.chip{padding:8px 15px;border-radius:20px;border:1px solid rgba(138,106,42,.7);background:#1a1209cc;font-size:13px}
+.view{display:none}.view.on{display:block}
+
+/* ---------- كارت ---------- */
+.card{
+  --c:var(--gold);
+  position:relative;aspect-ratio:3/4;padding:4px;border-radius:13px;
+  background:linear-gradient(155deg,#8a6a2a,#3a2a10 28%,#0d0904 62%,#6b5124);
+  box-shadow:0 0 0 1px #000,0 8px 20px -8px #000,0 0 20px -8px var(--c);
+  isolation:isolate;
+}
+.card::before{content:"";position:absolute;inset:2px;border-radius:11px;pointer-events:none;z-index:3;
+  border:1px solid rgba(232,196,106,.55);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.7)}
+.card .fr{position:relative;height:100%;border-radius:9px;overflow:hidden;background:#0a0704}
+.card .fr img{width:100%;height:100%;object-fit:cover;display:block}
+.card .glow{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 50% 42%,transparent 45%,rgba(0,0,0,.55) 100%)}
+.card .el{position:absolute;top:6px;right:6px;z-index:4;width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;font-size:13px;
+  background:radial-gradient(circle at 40% 35%,#3a2a10,#0b0703 75%);
+  border:1px solid var(--c);box-shadow:0 0 10px -2px var(--c)}
+.card .plate{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:16px 6px 6px;text-align:center;
+  background:linear-gradient(transparent,rgba(6,4,2,.55) 30%,rgba(6,4,2,.94));
+  font-size:12.5px;font-weight:800;color:var(--gold-lt);text-shadow:0 1px 3px #000;letter-spacing:.2px}
+.card .pw{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:5;
+  min-width:34px;height:34px;padding:0 6px;border-radius:50%;display:grid;place-items:center;
+  font:900 19px/1 inherit;color:#fff8e0;font-family:inherit;
+  background:radial-gradient(circle at 38% 30%,#c9301c,#6d1408 70%,#2c0703);
+  border:1.5px solid #f0c95e;box-shadow:0 0 14px -3px #ff7a3c,inset 0 -2px 6px rgba(0,0,0,.6);
+  text-shadow:0 2px 3px #000}
+.card.fire{--c:var(--fire)}
+.card.water{--c:var(--water)}
+.card.earth{--c:var(--earth)}
+
+/* ---------- العمالقة الثلاثة ---------- */
+h2{text-align:center;color:var(--gold);margin:6px 0 14px;font-size:22px;
+  text-shadow:0 0 18px rgba(232,196,106,.45),0 2px 3px #000}
+.timer{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;margin:0 auto 16px;
+  padding:9px 22px;border-radius:26px;border:1.5px solid var(--gold-dk);
+  background:linear-gradient(#170f06,#0a0703);font-size:14px;color:#d8c79a}
+.timer b{color:var(--gold);font-size:19px;font-variant-numeric:tabular-nums}
+.giants{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.giants .card .plate{padding:14px 3px 5px;font-size:11px}
+.giants .pts{margin-top:10px;text-align:center;font-size:11.5px;color:#b9a97e}
+.giants .pts b{color:var(--gold);font-size:13px}
+
+/* ---------- المبارزة ---------- */
+.status{text-align:center;font-size:15px;margin:2px 0 12px;color:var(--gold);min-height:22px;
+  text-shadow:0 0 12px rgba(232,196,106,.4)}
+.hpbox{margin:0 0 10px}
+.hpbox span{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:5px;color:#d8c79a}
+.hpbox span b:last-child{font-variant-numeric:tabular-nums;color:#fff2cc}
+.hpbar{height:15px;border-radius:8px;background:#070503;border:1px solid var(--gold-dk);overflow:hidden;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.9)}
+.hpbar i{display:block;height:100%;width:100%;border-radius:7px;
+  background:linear-gradient(90deg,#b8321f,#f5c542);transition:width .45s ease;
+  box-shadow:0 0 12px -2px #f5a542}
+#log{min-height:64px;line-height:1.85;text-align:center;font-size:14px;color:#e7d9b4;
+  padding:8px 6px;border-radius:10px;background:rgba(0,0,0,.25);border:1px solid rgba(138,106,42,.35);margin:6px 0 12px}
+#log .dmg{font-weight:900}
+#log .dmg.you{color:#ff8a6a}
+#log .dmg.them{color:#7fd67f}
+.hand{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 6px}
+.hand .card{cursor:pointer;transition:transform .12s ease,filter .12s ease}
+.hand .card:active:not(.off){transform:scale(.96);filter:brightness(1.2)}
+.hand .card.off{filter:grayscale(.7) brightness(.6)}
+.hand .card .plate{font-size:10.5px;padding:12px 3px 5px}
+.hand .card .pw{min-width:30px;height:30px;font-size:17px;bottom:26px}
+.hint{text-align:center;font-size:12px;color:#9c8d68;margin-top:6px}
+.foot{text-align:center;font-size:11.5px;opacity:.5;margin-top:26px}
+@media (max-width:360px){
+  .title{font-size:28px}
+  .btn{font-size:17px;padding:15px 20px}
+  .btn.main{font-size:21px}
+  .giants .card .plate{font-size:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="home" class="view on">
+  <div class="title">أسطورة الصحراء<small>DESERT LEGEND</small></div>
+  <div class="rule"></div>
+  <button class="btn main" onclick="startDuel()"><span>ادخل الساحة</span><span class="ic">⚔️</span></button>
+  <button class="btn" onclick="go('war')"><span>حرب العمالقة</span><span class="ic">🐉</span></button>
+  <button class="btn" onclick="startDuel()"><span>مبارزة فردية</span><span class="ic">🏛️</span></button>
+  <button class="btn"><span>منشئ المجموعات</span><span class="ic">🃏</span></button>
+  <button class="btn"><span>البطولة</span><span class="ic">🏰</span></button>
+  <div class="chips"><span class="chip">⚙️ الإعدادات</span><span class="chip">💬 ديسكورد</span><span class="chip">🌐 العربية</span></div>
+  <div class="foot">لعبة مجانية · الإصدار 0.3</div>
+</div>
+
+<div id="war" class="view">
+  <button class="btn back" onclick="go('home')">رجوع ←</button>
+  <span class="timer">يبدأ بعد <b id="t">16:27:57</b></span>
+  <h2>العمالقة الثلاثة</h2>
+  <div class="giants" id="giants"></div>
+  <div class="hint">اختار عنصرك وابدأ مبارزة</div>
+</div>
+
+<div id="duel" class="view">
+  <button class="btn back" onclick="leaveDuel()">رجوع ←</button>
+  <div class="status" id="status"></div>
+  <div class="hpbox"><span><b>الخصم</b><b id="opp">20</b></span><div class="hpbar"><i id="oppBar"></i></div></div>
+  <div id="log"></div>
+  <div class="hpbox"><span><b>أنت</b><b id="you">20</b></span><div class="hpbar"><i id="youBar"></i></div></div>
+  <div class="hand" id="hand"></div>
+  <div class="hint" id="hint">النار تغلب الأرض · الأرض تغلب الماء · الماء تغلب النار</div>
+</div>
+
+</div>
+<script src="art.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const EL={
+  fire:{n:'تنين الشمس', ic:'🔥', c:'#ff7a3c', art:ART.fire},
+  water:{n:'أفعى النيل', ic:'💧', c:'#3fa9ff', art:ART.water},
+  earth:{n:'حارس الحجر', ic:'🪨', c:'#d9a94e', art:ART.earth}
+};
+const NAMES={fire:'🔥 نار',water:'💧 ماء',earth:'🪨 أرض'};
+let ws=null,locked=false,over=false;
+
+function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));scrollTo(0,0)}
+
+// كروت العمالقة الثلاثة
+$('giants').innerHTML=['fire','water','earth'].map(el=>{
+  const e=EL[el];
+  return `<div class="card ${el}">
+    <div class="fr"><img src="${e.art}" alt="${e.n}" loading="lazy"><div class="glow"></div></div>
+    <span class="el">${e.ic}</span>
+    <div class="plate">${e.n}</div>
+  </div>`;
+}).join('');
+
+function startDuel(){
+  go('duel');over=false;locked=false;
+  $('log').textContent='';$('hand').innerHTML='';setHp(20,20);
+  $('status').textContent='بنتصل بالسيرفر...';
+  ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);
+  ws.onmessage=onMsg;
+  ws.onclose=()=>{if(!over&&$('duel').classList.contains('on'))$('status').textContent='السيرفر اتقفل'};
+}
+function leaveDuel(){if(ws){ws.onclose=null;ws.close();ws=null}go('home')}
+
+function setHp(you,opp){
+  $('you').textContent=Math.max(0,you);$('opp').textContent=Math.max(0,opp);
+  $('youBar').style.width=Math.max(0,you)/20*100+'%';
+  $('oppBar').style.width=Math.max(0,opp)/20*100+'%';
+}
+function drawHand(hand){
+  $('hand').innerHTML='';
+  hand.forEach((c,i)=>{
+    const e=EL[c.el]||EL.fire;
+    const b=document.createElement('button');
+    b.className='card '+c.el;
+    b.innerHTML=`<div class="fr"><img src="${e.art}" alt="${e.n}"><div class="glow"></div></div>
+      <span class="el">${e.ic}</span><span class="pw">${c.power}</span>
+      <div class="plate">${e.n}</div>`;
+    b.disabled=locked||over;
+    if(locked||over)b.classList.add('off');
+    b.onclick=()=>{if(!locked&&!over)ws.send(JSON.stringify({type:'play',card:i}))};
+    $('hand').appendChild(b);
+  });
+}
+function onMsg(ev){
+  const m=JSON.parse(ev.data);
+  if(m.type==='waiting')$('status').textContent='مستني خصم...';
+  if(m.type==='start'){$('status').textContent='ابدأ! اختار كارت';setHp(m.you,m.opp);drawHand(m.hand)}
+  if(m.type==='locked'){locked=true;$('status').textContent='مستني الخصم...';
+    document.querySelectorAll('#hand .card').forEach(b=>{b.disabled=true;b.classList.add('off')})}
+  if(m.type==='round'){
+    locked=false;over=m.over;setHp(m.you,m.opp);
+    $('log').innerHTML='لعبت <b>'+NAMES[m.mine.el]+' '+m.mine.power+'</b> — الخصم لعب <b>'+NAMES[m.theirs.el]+' '+m.theirs.power+'</b>'
+      +'<br>عملتله <span class="dmg them">'+m.dealt+'</span> ضرر · خدت <span class="dmg you">'+m.taken+'</span>';
+    $('status').textContent=over?(m.won?'🏆 كسبت!':'💀 خسرت'):'اختار كارت';
+    drawHand(over?[]:m.hand);
+  }
+  if(m.type==='left'){over=true;$('status').textContent='الخصم خرج';drawHand([])}
+}
+
+let s=16*3600+27*60+57;
+setInterval(()=>{s=Math.max(0,s-1);const p=n=>String(n).padStart(2,'0');$('t').textContent=p(s/3600|0)+':'+p(s%3600/60|0)+':'+p(s%60)},1000);
+</script>
+</body>
+</html>
