@@ -21,7 +21,7 @@ const MIME = {
 // يقدّم صفحة اللاعب والملفات الثابتة (صور الكروت وغيرها)
 const server = http.createServer((req, res) => {
   let rel = decodeURIComponent((req.url || '/').split('?')[0]);
-  if (rel === '/' || rel === '') rel = '/index.html';
+  if (rel === '/' || rel === '') rel = '/arena.html';
 
   const file = path.join(PUBLIC, path.normalize(rel).replace(/^(\.\.[/\\])+/, ''));
   if (!file.startsWith(PUBLIC)) {
@@ -32,7 +32,7 @@ const server = http.createServer((req, res) => {
   fs.readFile(file, (err, data) => {
     if (err) {
       // أي مسار غير موجود يرجّع الصفحة الرئيسية
-      return fs.readFile(path.join(PUBLIC, 'index.html'), (e2, html) => {
+      return fs.readFile(path.join(PUBLIC, 'arena.html'), (e2, html) => {
         if (e2) { res.writeHead(500); return res.end('error'); }
         res.writeHead(200, { 'Content-Type': MIME['.html'] });
         res.end(html);
