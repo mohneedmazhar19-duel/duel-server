@@ -4,12 +4,44 @@ const path = require('path');
 const { WebSocketServer } = require('ws');
 
 const PORT = process.env.PORT || 3000;
+const PUBLIC = path.join(__dirname, 'public');
 
-// يقدّم صفحة اللاعب
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.webp': 'image/webp',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.json': 'application/json; charset=utf-8',
+};
+
+// يقدّم صفحة اللاعب والملفات الثابتة (صور الكروت وغيرها)
 const server = http.createServer((req, res) => {
-  fs.readFile(path.join(__dirname, 'public', 'index.html'), (err, data) => {
-    if (err) { res.writeHead(500); return res.end('error'); }
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+  let rel = decodeURIComponent((req.url || '/').split('?')[0]);
+  if (rel === '/' || rel === '') rel = '/index.html';
+
+  const file = path.join(PUBLIC, path.normalize(rel).replace(/^(\.\.[/\\])+/, ''));
+  if (!file.startsWith(PUBLIC)) {
+    res.writeHead(403);
+    return res.end('forbidden');
+  }
+
+  fs.readFile(file, (err, data) => {
+    if (err) {
+      // أي مسار غير موجود يرجّع الصفحة الرئيسية
+      return fs.readFile(path.join(PUBLIC, 'index.html'), (e2, html) => {
+        if (e2) { res.writeHead(500); return res.end('error'); }
+        res.writeHead(200, { 'Content-Type': MIME['.html'] });
+        res.end(html);
+      });
+    }
+    res.writeHead(200, {
+      'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream',
+      'Cache-Control': path.extname(file) === '.html' ? 'no-cache' : 'public, max-age=86400',
+    });
     res.end(data);
   });
 });
