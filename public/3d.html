@@ -35,7 +35,7 @@ const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'low-pow
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);document.body.prepend(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x120c05);scene.fog=new THREE.Fog(0x120c05,30,70);
 const cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,80);
-addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
+function fit(){renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?84:60;cam.updateProjectionMatrix()}addEventListener('resize',fit);fit();
 scene.add(new THREE.HemisphereLight(0xffe2a8,0x2a1a0a,.9));
 const sun=new THREE.DirectionalLight(0xffd88a,.8);sun.position.set(5,12,4);scene.add(sun);
 // أرضية
@@ -90,14 +90,14 @@ function finish(win){over=true;$('et').textContent=win?'🏆 كسبت! العم�
 // حلقة اللعب بحد أقصى 30 فريم
 const STEP=1000/30;let last=0,acc=0,t=0;
 function frame(now){requestAnimationFrame(frame);if(now-last<STEP-1)return;const dt=Math.min((now-last)/1000,.1);last=now;t+=dt;
- if(!over)update(dt);renderer.render(scene,cam)}
+ if(!over)update(dt);renderer.render(scene,cam);window.__rc=(window.__rc||0)+1}
 function update(dt){
  let ix=mv.x+((keys.d||keys.arrowright)?1:0)-((keys.a||keys.arrowleft)?1:0),iz=mv.z+((keys.s||keys.arrowdown)?1:0)-((keys.w||keys.arrowup)?1:0);
  const l=Math.hypot(ix,iz);if(l>1){ix/=l;iz/=l}
  player.position.x+=ix*7*dt;player.position.z+=iz*7*dt;
  const pr=Math.hypot(player.position.x,player.position.z);if(pr>20){player.position.x*=20/pr;player.position.z*=20/pr}
  hf.lookAt(cam.position.x,hf.getWorldPosition(new THREE.Vector3()).y,cam.position.z);body.quaternion.copy(hf.quaternion);halo.rotation.z+=dt*3;
- cam.position.set(player.position.x*.6,8,player.position.z*.6+11);cam.lookAt(player.position.x*.4,2,player.position.z*.4-4);
+ cam.position.set(player.position.x*.6,cam.aspect<1?11:8,player.position.z*.6+(cam.aspect<1?15:11));cam.lookAt(player.position.x*.4,2,player.position.z*.4-4);
  const alive=giants.filter(g=>g.alive);
  giants.forEach(G=>{if(!G.alive)return;G.g.lookAt(cam.position.x,G.g.position.y,cam.position.z);G.g.position.y=3+Math.sin(t*1.5+G.phase)*.25;
   G.cd-=dt;if(G.cd<=0){G.cd=2.2+Math.random();shoot(G.g.position.clone(),player.position.clone().setY(1.3),G.el,false)}});
